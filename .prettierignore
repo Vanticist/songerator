@@ -1,0 +1,7 @@
+out
+dist
+release
+test-results
+playwright-report
+package-lock.json
+docs/SPEC.md

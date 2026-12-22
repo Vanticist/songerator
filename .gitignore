@@ -1,0 +1,9 @@
+node_modules/
+out/
+dist/
+*.log
+.idea/
+test-output/
+test-results/
+playwright-report/
+release

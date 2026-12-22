@@ -1,0 +1,60 @@
+# Windows installer (spec §4, milestone 6): `npm run dist` → release/Songerator Setup <version>.exe
+appId: app.songerator
+productName: Songerator
+copyright: Copyright © 2026 Songerator contributors
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  # ffprobe-static ships every platform's binary (~350 MB); keep only Windows x64.
+  - '!node_modules/ffprobe-static/bin/darwin/**'
+  - '!node_modules/ffprobe-static/bin/linux/**'
+  - '!node_modules/ffprobe-static/bin/win32/ia32/**'
+  - '!node_modules/ffmpeg-static/*.{md,js.map}'
+  # ONNX Runtime (Jam mode) ships every platform; keep Windows x64 (CPU + DirectML, ~66 MB).
+  - '!node_modules/onnxruntime-node/bin/napi-v*/{darwin,linux}/**'
+  - '!node_modules/onnxruntime-node/bin/napi-v*/win32/arm64/**'
+  - '!node_modules/wasm-audio-resampler/app/*_thread*'
+  - '!**/*.{ts.map,d.ts,d.mts,d.cts,md}'
+# ffmpeg and ffprobe must be real files to run; src/core/ffmpeg.ts looks for them in app.asar.unpacked.
+asarUnpack:
+  - node_modules/ffmpeg-static/ffmpeg.exe
+  # Native libraries cannot load from inside the asar archive.
+  - node_modules/onnxruntime-node/bin/**
+  - node_modules/wasm-audio-resampler/app/soxr_wasm.wasm
+  - node_modules/ffprobe-static/bin/win32/x64/ffprobe.exe
+extraResources:
+  - from: node_modules/ffmpeg-static/ffmpeg.exe.LICENSE
+    to: licenses/ffmpeg-LICENSE.txt
+  - from: licenses/THIRD_PARTY.md
+    to: licenses/THIRD_PARTY.md
+  - from: node_modules/wasm-audio-resampler/LICENSE
+    to: licenses/wasm-audio-resampler-LICENSE.txt
+# Double-clicking an album opens it in Songerator (milestone 13).
+fileAssociations:
+  - ext: sgtr
+    name: Songerator album
+    description: Songerator album
+    role: Editor
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+  # Not code-signed: Windows SmartScreen shows "unrecognised app" on first run.
+  signAndEditExecutable: true
+nsis:
+  # Per-user install, no admin rights. Default folder: %LOCALAPPDATA%\Programs\Songerator (spec §9 example says songerator).
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Songerator
+  artifactName: Songerator Setup ${version}.${ext}
+  uninstallDisplayName: Songerator
+  # Projects, exports and settings live outside the install folder and are kept on uninstall.
+  deleteAppDataOnUninstall: false

@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+/*
+ * Songerator's design language (milestone 14). Five surface levels from sunken to raised, one
+ * accent (iris), hairline borders, Segoe UI Variable, Lucide icons at 16 px with 1.75 strokes.
+ * The canvases use the same values from lib/theme.ts.
+ */
+@theme {
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --color-sunken: #0b0d12;
+  --color-base: #0f1115;
+  --color-panel: #12151c;
+  --color-surface: #161a23;
+  --color-raised: #1c212c;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-accent-300: #b9c0ff;
+  --color-accent-400: #929cff;
+  --color-accent-500: #6d7cff;
+  --color-accent-600: #5563ea;
+  --color-marker-user: #f59e0b;
+  --color-marker-ai: #22d3ee;
+  --color-marker-import: #a78bfa;
+  --color-marker-detector: #94a3b8;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-base);
+  color: #e5e7eb;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  user-select: none;
+  overflow: hidden;
+}
+
+input,
+select {
+  user-select: text;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
